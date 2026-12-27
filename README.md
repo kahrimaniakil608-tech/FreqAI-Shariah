@@ -1,4 +1,8 @@
 # FreqAI Shariah · Sinjale private për tregtim manual
+## Kontrollues lokal për 28 asete
+Në kompjuterin tënd me Python 3.10+, nga dosja e projektit përdor `py check28.py --watch` (Windows). Pa llogari, shfaq çiftet Spot EUR/USDC/USDT, edhe kur aseti është valuta kuotuese. UNKNOWN = tërheqja nuk u verifikua.
+Vetëm për pronarin e një llogarie të pranueshme, në pajisjen e tij private, `py check28.py --private --watch` kërkon çelës HMAC vetëm me Enable Reading në terminal. Mos vendos çelësa në kompjuter të huaj, Docker, chat, GitHub ose .env. Nuk ruan kredenciale në skedar. Kërkesa e llogarisë mund të kthejë bilance në memorien e procesit. Raporti mban vetëm lejet e llogarisë, çiftet dhe rrjetet me tarifë/minimum në ~/.freqai-local/. Mbroje si raport privat.
+Përsëritje çdo 15 minuta, Ctrl+C ndalon. Pa --watch kryhet vetëm një herë. Në gabim procesi ndalet, kontrollo kohën UTC. ENABLED = llogaria dhe të paktën një rrjet lejojnë tërheqje sipas API në atë çast. BLOCKED = kushti nuk plotësohet. Nuk bëhet transaksion, verifikim adrese, prove e bilancit të mjaftueshëm, posedimit ose vlerësim fetar. Raporti është i pavarur nga sinjalet dhe nuk shkruan miratime.
 
 Asnjë urdhër real. Nuk ka lidhje me llogarinë Binance. Nuk ka miratime të paracaktuara ose certifikim fetar. Modelet nuk e dinë çmimin më të mirë të ardhshëm.
 
