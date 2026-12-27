@@ -13,6 +13,11 @@ docker compose -f compose.manual.yaml up -d --build --remove-orphans
 Riekzekuto të dy komandat dhe shto --force-recreate pas ndryshimeve të listës. Kontrollo log-et për çifte të pambështetura. Çdo valutë shton pesë procese. Paneli lokal pasqyron vetëm llogaritë virtuale EUR. Në konfigurimin bazë pa prepare.py përpunohen vetëm çiftet EUR.
 4. Sinjalet përdorin mbylljet 3-minutëshe, pavarësisht kufijve të portofolit virtual. Kërkohen 3 nga 5 vota duke përfshirë 2 modele FreqAI. Pas BUY ruhet çmimi referencë, jo një blerje personale. SELL vjen me konsensus daljeje ose mbyllje në/përtej +3% apo −1.5%. Këta janë pragje eksperimentale, jo kthime të parashikuara ose mbrojtje nga humbja. Pa të dhëna të freskëta nuk ka alarm. Ndalja e PC-së ndal monitorimin. Pas revokimit kontrollo vetë pozicionin. Vetëm një marrës, pa publikim në komunitet.
 
+## Evidenca e aseteve
+config/evidence.json përmban 41 asete historike nga tabela e rivlerësimeve SRB dhe lista SC Malaysia. 33 kanë vlerësim pozitiv nga të paktën njëri burim pa kundërshtim në këto dy tabela. Kjo nuk përjashton mospajtime të tjera. SC_MY mbulon bursat e rregulluara në Malajzi. Datat assessment janë të vlerësimit fillestar SRB. Për DOT kontrollo veçmas kushtet për crowdloans. Mos barazo automatikisht MATIC me POL ose simbolet e vjetra me asete të reja.
+
+config/candidates.json është listë pune me EUR si shembull, jo listë e çifteve të listuara në Binance. Kopjo vetëm çiftet e verifikuara në config/reviews.json. Vlerësimi pozitiv për aset nuk aktivizon asnjë sinjal. Filtri kërkon vlerësim pozitiv për të dy kriptoasetet, pastaj miratim të dokumentuar për çiftin. Në rast konflikti, pezullo menjëherë miratimin. Evidenca është statike, rishiko burimet përpara përdorimit.
+
 ## Simulimi në sfond
 ## Metoda
 Pesë llogari të ndara nga 1000 EUR virtuale, 200 EUR për pozicion, maksimumi tre për llogari. LightGBM, XGBoost dhe CatBoost përdorin FreqAI me 15 ditë trajnim, ritrajnim pas 12 orësh dhe prag hyrjeje 1% në parashikimin mesatar. QLearning është algoritëm tabelor i personalizuar në Freqtrade, me gjendje sipas momentumit, kosto 0.1% për ndryshim, i rillogaritur mbi dritaren e qirinjve. Trend krahason EMA20/80. Dy të fundit nuk përdorin FreqAI. Parametrat janë eksperimentalë. Mos përdor listën e sotme si miratim historik.

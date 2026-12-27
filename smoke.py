@@ -17,6 +17,7 @@ for k in r:
  if r[k] is False:r[k]=True
 (d/'reviews.json').write_text(json.dumps([r]))
 (d/'base.json').write_bytes(Path('config/base.json').read_bytes())
+(d/'evidence.json').write_bytes(Path('config/evidence.json').read_bytes())
 screening.CONFIG=d
 screening.OUTPUT=d/'paper.json'
 for name,model in zip(['Trend','QLearning','ScreenedSpot','ScreenedSpot','ScreenedSpot'],['','','LightGBMRegressor','XGBoostRegressor','PaperCat']):
@@ -47,11 +48,59 @@ for name,model in zip(['Trend','QLearning','ScreenedSpot','ScreenedSpot','Screen
   df['do_predict']=1
   df['&-s_close']=f.predict(x)
  else:df=s.populate_indicators(df,{})
- s.populate_entry_trend(df,{})
- s.populate_exit_trend(df,{})
+ os.environ['PUBLISH_VOTES']='1'
+ df=s.advise_entry(df,{'pair':'BTC/EUR'})
+ df=s.advise_exit(df,{'pair':'BTC/EUR'})
+ assert json.loads((d/'BTC-EUR.vote').read_text())['pair']=='BTC/EUR'
+ (d/'BTC-EUR.vote').unlink()
  print('PASS',name,model,flush=True)
 
 (d/'reviews.json').write_text('[]')
 assert not s.confirm_trade_entry('BTC/EUR','long')
 assert s.custom_exit('BTC/EUR',None,None,None,None)=='review_withdrawn'
 print('PASS revoked')
+
+from manual import decide, NAMES
+def votes(buyers):
+ return {n:dict(stamp=180,pair="ETH/USDC",close=100,buy=n in buyers,sell=n not in buyers) for n in NAMES}
+v=votes({"Trend","LightGBM","CatBoost"})
+assert decide("ETH/USDC",v,None,200)[1]==100
+assert not decide("ETH/USDC",v,None,360)
+assert not decide("ETH/USDC",votes({"Trend","QLearning","CatBoost"}),None,200)
+assert "Stop Loss" in decide("ETH/USDC",v,105,200)[0]
+assert "Take Profit" in decide("ETH/USDC",v,95,200)[0]
+assert decide("ETH/USDC",votes(set()),100,200)[1] is None
+def accept(pair):
+ (d/'reviews.json').write_text(json.dumps([dict(r,pair=pair,scope='Binance Spot '+pair.split('/')[1])]))
+ return pair in screening.approved()
+assert accept('ETH/USDC') and not accept('SHIB/EUR') and not accept('ETH/DAI') and not accept('XYZ/EUR')
+print('PASS consensus, expiry, exits, multi-quote and asset exclusions')
+
+import manual
+from io import BytesIO
+from urllib.parse import parse_qs
+messages=[]
+def fake(url,data,timeout):
+ messages.append(parse_qs(data.decode())['text'][0])
+ return BytesIO(b'{"ok":true}')
+class Clock:
+ def time(self): return 200
+ def sleep(self,seconds):
+  if seconds==10: raise StopIteration
+manual.time=Clock()
+manual.urlopen=fake
+assert accept('ETH/USDC')
+def tick(v):
+ for name, vote in v.items():
+  folder=d/(name+'-USDC')
+  folder.mkdir(exist_ok=True)
+  (folder/'ETH-USDC.vote').write_text(json.dumps(vote))
+ try: manual.monitor("fixture","fixture",d,str(d/'signals.db'))
+ except StopIteration: pass
+tick(v)
+tick(v)
+assert len(messages)==1 and 'BUY' in messages[0]
+manual.time.time=lambda:381
+tick({k:dict(a,stamp=360,close=104) for k,a in v.items()})
+assert len(messages)==2 and 'SELL' in messages[1]
+print('PASS manual Telegram routing, duplicate suppression and target')

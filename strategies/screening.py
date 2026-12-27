@@ -8,6 +8,7 @@ OUTPUT = Path("/tmp/paper.json")
 def approved(quote=None):
     try:
         rows = json.loads((CONFIG/'reviews.json').read_text())
+        evidence = json.loads((CONFIG/'evidence.json').read_text())['assets']
         now = datetime.now(timezone.utc).date().isoformat()
         seen, allowed = set(), set()
         for r in rows:
@@ -15,6 +16,13 @@ def approved(quote=None):
             if p in seen or not re.fullmatch('[A-Z0-9]{2,32}/[A-Z0-9]{2,18}', p):
                 return set()
             seen.add(p)
+            base, currency = p.split('/')
+            def positive(symbol):
+                item = evidence.get(symbol, {})
+                ratings = {item[k] for k in ('SRB','SC_MY') if k in item}
+                return ratings == {'positive'}
+            if not positive(base) or (currency != 'EUR' and not positive(currency)):
+                continue
             if (r['decision']=='approved' and r['scope']=='Binance Spot '+p.split('/')[1] and (not quote or p.endswith('/'+quote))
                 and all(r[k] is True for k in ('lawful_activity','token_use_reviewed',
                 'no_interest','possession_confirmed','no_excessive_uncertainty','conflicts_resolved'))

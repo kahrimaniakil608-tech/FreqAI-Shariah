@@ -36,14 +36,14 @@ def decide(pair, votes, entry, now):
                 f"🎯 TP {price*1.03:.10g} (+3%)\n🛑 SL {price*.985:.10g} (−1.5%)\n"
                 f"{reason}\nSkenar pa tarifa. Nivelet nuk janë urdhra. Asnjë blerje automatike.",price,stamp)
 
-def monitor(token, chat):
+def monitor(token, chat, root=Path("/db"), state="/state/manual.sqlite"):
     def send(msg):
         data = urlencode(dict(chat_id=chat,text=msg)).encode()
         with urlopen("https://api.telegram.org/bot"+token+"/sendMessage",data,timeout=8) as r:
             if not json.load(r)["ok"]:
                 raise ValueError()
         time.sleep(1.1)
-    db = sqlite3.connect("/state/manual.sqlite")
+    db = sqlite3.connect(state)
     db.execute("CREATE TABLE IF NOT EXISTS signals(pair TEXT PRIMARY KEY,entry REAL,stamp INTEGER)")
     while True:
         allowed = approved()
@@ -60,7 +60,7 @@ def monitor(token, chat):
                 old = db.execute("SELECT entry,stamp FROM signals WHERE pair=?", (pair,)).fetchone()
                 votes = {}
                 for name in NAMES:
-                    path = Path("/db")/(name if pair.endswith("/EUR") else name+"-"+pair.split("/")[1])/(pair.replace("/","-")+".vote")
+                    path = root/(name if pair.endswith("/EUR") else name+"-"+pair.split("/")[1])/(pair.replace("/","-")+".vote")
                     if path.exists():
                         votes[name] = json.loads(path.read_text())
                 event = decide(pair,votes,old and old[0],time.time())

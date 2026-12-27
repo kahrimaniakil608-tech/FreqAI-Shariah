@@ -1,0 +1,225 @@
+{
+  "snapshot": "2026-12-27",
+  "sources": {
+    "SRB": "https://shariyah.net/cryptocurrency/",
+    "SC_MY": "https://www.sc.com.my/digital-assets"
+  },
+  "assets": {
+    "BTC": {
+      "name": "Bitcoin",
+      "SRB": "positive",
+      "assessment": "Aug 2021",
+      "SC_MY": "positive"
+    },
+    "BNB": {
+      "name": "BNB",
+      "SRB": "positive",
+      "assessment": "July 2021"
+    },
+    "ADA": {
+      "name": "Cardano",
+      "SRB": "positive",
+      "assessment": "Aug 2021",
+      "SC_MY": "positive"
+    },
+    "ETH": {
+      "name": "Ethereum",
+      "SRB": "positive",
+      "assessment": "Aug 2021",
+      "SC_MY": "positive"
+    },
+    "XRP": {
+      "name": "XRP",
+      "SRB": "positive",
+      "assessment": "Aug 2021",
+      "SC_MY": "positive"
+    },
+    "XLM": {
+      "name": "Stellar",
+      "SRB": "positive",
+      "assessment": "Aug 2021",
+      "SC_MY": "positive"
+    },
+    "USDT": {
+      "name": "Tether",
+      "SRB": "positive",
+      "assessment": "July 2021"
+    },
+    "ALGO": {
+      "name": "Algorand",
+      "SRB": "positive",
+      "assessment": "Dec 2022"
+    },
+    "AVAX": {
+      "name": "Avalanche",
+      "SRB": "positive",
+      "assessment": "Sep 2022",
+      "SC_MY": "positive"
+    },
+    "DOGE": {
+      "name": "Dogecoin",
+      "SRB": "positive",
+      "assessment": "June 2022"
+    },
+    "LTC": {
+      "name": "Litecoin",
+      "SRB": "positive",
+      "assessment": "Dec 2022",
+      "SC_MY": "positive"
+    },
+    "DOT": {
+      "name": "Polkadot",
+      "SRB": "positive",
+      "assessment": "Sep 2022",
+      "SC_MY": "positive"
+    },
+    "MATIC": {
+      "name": "Polygon",
+      "SRB": "positive",
+      "assessment": "Sep 2022",
+      "SC_MY": "positive"
+    },
+    "XTZ": {
+      "name": "Tezos",
+      "SRB": "positive",
+      "assessment": "Dec 2022"
+    },
+    "USDC": {
+      "name": "USD Coin",
+      "SRB": "positive",
+      "assessment": "June 2022"
+    },
+    "AAVE": {
+      "name": "Aave",
+      "SRB": "negative",
+      "assessment": "Nov 2023"
+    },
+    "AXS": {
+      "name": "Axie Infinity",
+      "SRB": "negative",
+      "assessment": "Sep 2023"
+    },
+    "SOL": {
+      "name": "Solana",
+      "SRB": "positive",
+      "assessment": "May 2022",
+      "SC_MY": "positive"
+    },
+    "BUSD": {
+      "name": "BUSD",
+      "SRB": "positive",
+      "assessment": "Nov 2023"
+    },
+    "LINK": {
+      "name": "Chainlink",
+      "SRB": "positive",
+      "assessment": "Nov 2023",
+      "SC_MY": "positive"
+    },
+    "COMP": {
+      "name": "Compound",
+      "SRB": "negative",
+      "assessment": "March 2023"
+    },
+    "DAI": {
+      "name": "Dai",
+      "SRB": "negative",
+      "assessment": "July 2023"
+    },
+    "ETC": {
+      "name": "Ethereum classic",
+      "SRB": "positive",
+      "assessment": "Nov 2023"
+    },
+    "SHIB": {
+      "name": "Shiba Inu",
+      "SRB": "negative",
+      "assessment": "Nov 2023"
+    },
+    "UNI": {
+      "name": "Uniswap",
+      "SRB": "positive",
+      "assessment": "July 2023",
+      "SC_MY": "positive"
+    },
+    "ATOM": {
+      "name": "Cosmos",
+      "SRB": "positive",
+      "assessment": "Feb 2024",
+      "SC_MY": "positive"
+    },
+    "MANA": {
+      "name": "Decentraland",
+      "SRB": "neutral",
+      "assessment": "Apr 2024"
+    },
+    "FIL": {
+      "name": "Filecoin",
+      "SRB": "positive",
+      "assessment": "Dec 2024"
+    },
+    "HBAR": {
+      "name": "Hedera",
+      "SRB": "positive",
+      "assessment": "Apr 2024"
+    },
+    "HNT": {
+      "name": "Helium",
+      "SRB": "positive",
+      "assessment": "Sep 2024"
+    },
+    "ICP": {
+      "name": "Internet Computer",
+      "SRB": "positive",
+      "assessment": "Jul 2024"
+    },
+    "XMR": {
+      "name": "Monero",
+      "SRB": "positive",
+      "assessment": "Feb 2024"
+    },
+    "NEAR": {
+      "name": "NEAR",
+      "SRB": "positive",
+      "assessment": "Jul 2024"
+    },
+    "THETA": {
+      "name": "Theta",
+      "SRB": "positive",
+      "assessment": "Dec 2024"
+    },
+    "TON": {
+      "name": "Ton Coin",
+      "SRB": "positive",
+      "assessment": "Dec 2024"
+    },
+    "SAND": {
+      "name": "The Sandbox",
+      "SRB": "neutral",
+      "assessment": "April 2025"
+    },
+    "TRX": {
+      "name": "Tron",
+      "SRB": "positive",
+      "assessment": "April 2025"
+    },
+    "SUI": {
+      "name": "SUI",
+      "SRB": "positive",
+      "assessment": "April 2025"
+    },
+    "TERRA_LEGACY": {
+      "name": "Terra",
+      "SRB": "unknown",
+      "assessment": "Aug 2021"
+    },
+    "BCH": {
+      "name": "Bitcoin Cash",
+      "SC_MY": "positive"
+    },
+    "WLD": {
+      "name": "Worldcoin",
+      "SC_MY": "positive"
+    }
+  }
+}
