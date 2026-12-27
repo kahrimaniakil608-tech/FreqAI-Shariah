@@ -17,6 +17,8 @@ def approved(quote=None):
                 return set()
             seen.add(p)
             base, currency = p.split('/')
+            if {base,currency} & {'MATIC','HNT','XMR','BUSD','TON'}:
+                continue
             def positive(symbol):
                 item = evidence.get(symbol, {})
                 ratings = {item[k] for k in ('SRB','SC_MY') if k in item}

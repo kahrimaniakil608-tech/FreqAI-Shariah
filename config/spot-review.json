@@ -1,0 +1,341 @@
+{
+  "as_of": "2026-12-27",
+  "market_source": "https://api.coinpaprika.com/v1/exchanges/binance/markets",
+  "quotes": [
+    "EUR",
+    "USDC",
+    "USDT"
+  ],
+  "assets": [
+    {
+      "asset": "BTC",
+      "market": "spot candidate",
+      "pairs": [
+        "BTC/USDT",
+        "BTC/USDC",
+        "BTC/EUR"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "BNB",
+      "market": "spot candidate",
+      "pairs": [
+        "BNB/USDT",
+        "BNB/USDC",
+        "BNB/EUR"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "ADA",
+      "market": "spot candidate",
+      "pairs": [
+        "ADA/USDT",
+        "ADA/USDC",
+        "ADA/EUR"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "ETH",
+      "market": "spot candidate",
+      "pairs": [
+        "ETH/USDT",
+        "ETH/USDC",
+        "ETH/EUR"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "XRP",
+      "market": "spot candidate",
+      "pairs": [
+        "XRP/USDT",
+        "XRP/USDC",
+        "XRP/EUR"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "XLM",
+      "market": "spot candidate",
+      "pairs": [
+        "XLM/USDT",
+        "XLM/USDC",
+        "XLM/EUR"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "USDT",
+      "market": "quote",
+      "pairs": [],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "ALGO",
+      "market": "spot candidate",
+      "pairs": [
+        "ALGO/USDT",
+        "ALGO/USDC"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "AVAX",
+      "market": "spot candidate",
+      "pairs": [
+        "AVAX/USDT",
+        "AVAX/USDC",
+        "AVAX/EUR"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "DOGE",
+      "market": "spot candidate",
+      "pairs": [
+        "DOGE/USDT",
+        "DOGE/USDC",
+        "DOGE/EUR"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "LTC",
+      "market": "spot candidate",
+      "pairs": [
+        "LTC/USDT",
+        "LTC/USDC",
+        "LTC/EUR"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "DOT",
+      "market": "spot candidate",
+      "pairs": [
+        "DOT/USDT",
+        "DOT/USDC",
+        "DOT/EUR"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "MATIC",
+      "market": "migration POL",
+      "pairs": [],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "XTZ",
+      "market": "spot candidate",
+      "pairs": [
+        "XTZ/USDT",
+        "XTZ/USDC"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "USDC",
+      "market": "spot candidate",
+      "pairs": [
+        "USDC/USDT"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "SOL",
+      "market": "spot candidate",
+      "pairs": [
+        "SOL/USDT",
+        "SOL/USDC",
+        "SOL/EUR"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "BUSD",
+      "market": "support withdrawn",
+      "pairs": [],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "LINK",
+      "market": "spot candidate",
+      "pairs": [
+        "LINK/USDT",
+        "LINK/USDC",
+        "LINK/EUR"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "ETC",
+      "market": "spot candidate",
+      "pairs": [
+        "ETC/USDT",
+        "ETC/USDC"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "UNI",
+      "market": "spot candidate",
+      "pairs": [
+        "UNI/USDT",
+        "UNI/USDC"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "ATOM",
+      "market": "spot candidate",
+      "pairs": [
+        "ATOM/USDT",
+        "ATOM/USDC",
+        "ATOM/EUR"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "FIL",
+      "market": "spot candidate",
+      "pairs": [
+        "FIL/USDT",
+        "FIL/USDC"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "HBAR",
+      "market": "spot candidate",
+      "pairs": [
+        "HBAR/USDT",
+        "HBAR/USDC"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "HNT",
+      "market": "delisted",
+      "pairs": [],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "ICP",
+      "market": "spot candidate",
+      "pairs": [
+        "ICP/USDT",
+        "ICP/USDC",
+        "ICP/EUR"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "XMR",
+      "market": "delisted",
+      "pairs": [],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "NEAR",
+      "market": "spot candidate",
+      "pairs": [
+        "NEAR/USDT",
+        "NEAR/USDC",
+        "NEAR/EUR"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "THETA",
+      "market": "spot candidate",
+      "pairs": [
+        "THETA/USDT",
+        "THETA/USDC"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "TON",
+      "market": "renamed GRAM",
+      "pairs": [],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "TRX",
+      "market": "spot candidate",
+      "pairs": [
+        "TRX/USDT",
+        "TRX/USDC",
+        "TRX/EUR"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "SUI",
+      "market": "spot candidate",
+      "pairs": [
+        "SUI/USDT",
+        "SUI/USDC",
+        "SUI/EUR"
+      ],
+      "decision": "pending",
+      "source": "https://shariyah.net/cryptocurrency/"
+    },
+    {
+      "asset": "BCH",
+      "market": "spot candidate",
+      "pairs": [
+        "BCH/USDT",
+        "BCH/USDC",
+        "BCH/EUR"
+      ],
+      "decision": "pending",
+      "source": "https://www.sc.com.my/digital-assets"
+    },
+    {
+      "asset": "WLD",
+      "market": "spot candidate",
+      "pairs": [
+        "WLD/USDT",
+        "WLD/USDC",
+        "WLD/EUR"
+      ],
+      "decision": "pending",
+      "source": "https://www.sc.com.my/digital-assets"
+    }
+  ]
+}

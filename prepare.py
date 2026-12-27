@@ -4,7 +4,21 @@ from pathlib import Path
 sys.path.insert(0, "strategies")
 import screening
 screening.CONFIG = Path("config")
-quotes = sorted({p.split("/")[1] for p in screening.approved()})
+from urllib.request import urlopen
+try:
+    with urlopen("https://api.binance.com/api/v3/exchangeInfo",timeout=30) as response:
+        symbols = json.load(response)["symbols"]
+    active = {s['baseAsset']+'/'+s['quoteAsset'] for s in symbols
+              if s['status']=='TRADING' and s.get('isSpotTradingAllowed') is True}
+except Exception:
+    sys.exit("Binance Spot nuk u verifikua. Mos përdor konfigurim të vjetër.")
+candidates = {r['pair'] for r in json.loads(Path('config/candidates.json').read_text())}
+approved = screening.approved()
+print("Binance Spot / kandidatë për shqyrtim:", sorted(active & candidates))
+print("Miratuar dhe aktivë:", sorted(active & approved))
+if approved - active:
+    sys.exit("Hiq çiftet joaktive nga miratimet: "+str(sorted(approved-active)))
+quotes = sorted({p.split("/")[1] for p in approved & active})
 if not quotes:
     sys.exit("Pa miratime të vlefshme. Kontrollo config/reviews.json.")
 base = json.loads(Path("compose.yaml").read_text())
