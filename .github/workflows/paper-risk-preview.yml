@@ -1,0 +1,34 @@
+name: Paper risk preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/paper-risk-preview.yml']
+permissions: {}
+jobs:
+  check:
+    if: github.actor == github.repository_owner || github.event.head_commit.message == 'Preview paper risk levels once'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Confirm bot and private delivery
+        env:
+          TOKEN: ${{ secrets.TG_TOKEN }}
+          CHAT: ${{ secrets.TG_CHAT }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.parse, urllib.error
+          token, chat = (os.environ[k].strip() for k in ('TOKEN','CHAT'))
+          if not token or not chat.isdecimal(): raise SystemExit("Check TG_TOKEN and TG_CHAT")
+          def api(method, **data):
+              try:
+                  with urllib.request.urlopen("https://api.telegram.org/bot"+token+"/"+method,urllib.parse.urlencode(data).encode(),timeout=15) as r:
+                      return json.load(r)["result"]
+              except urllib.error.HTTPError as e: raise SystemExit(method+" HTTP "+str(e.code))
+              except Exception: raise SystemExit(method+" request failed")
+          if api('getMe')['username'].lower()!='freqaishariah_bot': raise SystemExit('Unexpected bot')
+          dest=api('getChat',chat_id=chat)
+          if dest['type']!='private' or str(dest['id'])!=chat: raise SystemExit('Unexpected destination')
+          msg=api('sendMessage',chat_id=chat,parse_mode='HTML',text="<b>🧪 FreqAI Shariah  ·  SIMULIM</b>\n🟢 <b>BUY  |  BTC/EUR</b>  ·  Spot\nShembull me çmime të sajuara\n\n<b>Hyrja</b>     80 000 €\n<b>Pozita</b>    200 € virtuale\n\n🎯 <b>Take Profit  ·  82 400 €</b>\nNëse arrihet objektivi   <b>+3%  /  +6 €</b>\n\n🛑 <b>Stop Loss  ·  78 800 €</b>\nNëse shitet në këtë nivel   <b>−1,5%  /  −3 €</b>\n\n<b>Rrezik ndaj fitimit të synuar</b>   1 : 2\n<i>Pa tarifa. Çmimi i ekzekutimit mund të ndryshojë. Nuk është kryer asnjë blerje.</i>")
+          assert msg['chat']['id']==dest['id'] and msg['message_id']
+          print('Telegram confirmed private message')
+          PY
