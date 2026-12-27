@@ -1,0 +1,35 @@
+name: Telegram BUY preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/telegram-preview.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    if: github.actor == github.repository_owner || github.event.head_commit.message == 'Check Telegram delivery once'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Confirm bot and private delivery
+        env:
+          TOKEN: ${{ secrets.TG_TOKEN }}
+          CHAT: ${{ secrets.TG_CHAT }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.parse, urllib.error
+          token, chat = (os.environ[k].strip() for k in ('TOKEN','CHAT'))
+          if not token or not chat.isdecimal(): raise SystemExit("Check TG_TOKEN and TG_CHAT")
+          def api(method, **data):
+              try:
+                  with urllib.request.urlopen("https://api.telegram.org/bot"+token+"/"+method,urllib.parse.urlencode(data).encode(),timeout=15) as r:
+                      return json.load(r)["result"]
+              except urllib.error.HTTPError as e: raise SystemExit(method+" HTTP "+str(e.code))
+              except Exception: raise SystemExit(method+" request failed")
+          if api('getMe')['username'].lower()!='freqaishariah_bot': raise SystemExit('Unexpected bot')
+          dest=api('getChat',chat_id=chat)
+          if dest['type']!='private' or str(dest['id'])!=chat: raise SystemExit('Unexpected destination')
+          msg=api('sendMessage',chat_id=chat,text='🧪 PROVË • Çmim i trilluar\n\n🟢 SIMULIM • BUY BTC/EUR @ 80 000 EUR\nLightGBM · 20:15 UTC\n\nShembull vizual. Asnjë blerje nuk është kryer.')
+          assert msg['chat']['id']==dest['id'] and msg['message_id']
+          print('Telegram confirmed private message')
+          PY
