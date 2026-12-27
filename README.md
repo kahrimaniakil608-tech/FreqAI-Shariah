@@ -15,3 +15,13 @@ Paneli tregon aktivitetin e ciklit, jo garanci për trajnim. Fitimi përfshin ve
 
 ## Burimi
 GPL-3.0, shih LICENSE. Përshtatur nga [Freqtrade 2026.11](https://github.com/freqtrade/freqtrade/tree/5defb92b6064de80c19c197f7d7668015118f4ba), freqtrade/templates/FreqaiExampleStrategy.py dhe config_examples/config_freqai.example.json. U hoqën short dhe futures dhe u shtua kontrolli i miratimeve. Imazhi stable_freqai ndryshon me kohën. Kontrolloni përputhshmërinë para përditësimeve.
+
+## Prova pa Binance dhe pa sekrete
+Në dosjen e projektit, në PowerShell me Docker Desktop:
+```powershell
+docker compose config -q
+docker build -t paper-check .
+docker run --rm --network none -e LOKY_MAX_CPU_COUNT=2 -e OMP_NUM_THREADS=2 -v "${PWD}:/check:ro" -w /check --entrypoint python paper-check smoke.py
+docker run --rm --network none -v "${PWD}:/check:ro" -w /check python:3.12-slim python panel_smoke.py
+```
+Prova përdor të dhëna sintetike dhe dosje të përkohshme. Kontrollon ngarkimin e strategjive, trajnimin dhe parashikimin bazë, refuzimet, revokimin, leximin SQLite dhe njoftimet e imituara. Nuk mat fitime ose lidhjen me bursën.

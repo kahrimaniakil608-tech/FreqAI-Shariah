@@ -4,7 +4,7 @@
       "build": ".",
       "environment": {
         "PYTHONPATH": "/policy:/freqtrade",
-        "OMP_NUM_THREADS": "2"
+        "LOKY_MAX_CPU_COUNT": "2", "OMP_NUM_THREADS": "2"
       },
       "volumes": [
         "./strategies:/policy:ro",
@@ -25,7 +25,7 @@
       "build": ".",
       "environment": {
         "PYTHONPATH": "/policy:/freqtrade",
-        "OMP_NUM_THREADS": "2"
+        "LOKY_MAX_CPU_COUNT": "2", "OMP_NUM_THREADS": "2"
       },
       "volumes": [
         "./strategies:/policy:ro",
@@ -46,7 +46,7 @@
       "build": ".",
       "environment": {
         "PYTHONPATH": "/policy:/freqtrade",
-        "OMP_NUM_THREADS": "2"
+        "LOKY_MAX_CPU_COUNT": "2", "OMP_NUM_THREADS": "2"
       },
       "volumes": [
         "./strategies:/policy:ro",
@@ -67,7 +67,7 @@
       "build": ".",
       "environment": {
         "PYTHONPATH": "/policy:/freqtrade",
-        "OMP_NUM_THREADS": "2"
+        "LOKY_MAX_CPU_COUNT": "2", "OMP_NUM_THREADS": "2"
       },
       "volumes": [
         "./strategies:/policy:ro",
@@ -88,7 +88,7 @@
       "build": ".",
       "environment": {
         "PYTHONPATH": "/policy:/freqtrade",
-        "OMP_NUM_THREADS": "2"
+        "LOKY_MAX_CPU_COUNT": "2", "OMP_NUM_THREADS": "2"
       },
       "volumes": [
         "./strategies:/policy:ro",

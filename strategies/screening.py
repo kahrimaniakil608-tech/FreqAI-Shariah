@@ -2,9 +2,12 @@ import json, re
 from pathlib import Path
 from datetime import datetime, timezone
 
+CONFIG = Path("/config")
+OUTPUT = Path("/tmp/paper.json")
+
 def approved():
     try:
-        rows = json.loads(Path('/config/reviews.json').read_text())
+        rows = json.loads((CONFIG/'reviews.json').read_text())
         now = datetime.now(timezone.utc).date().isoformat()
         seen, allowed = set(), set()
         for r in rows:
@@ -23,16 +26,20 @@ def approved():
     except Exception:
         return set()
 
-if __name__ == '__main__':
-    import sys
-    name = sys.argv[1]
+def generate(name):
     pairs = sorted(approved())
     if not pairs:
         raise SystemExit('Nuk ka çifte të miratuara. Kontrollo reviews.json.')
-    c = json.loads(Path('/config/base.json').read_text())
+    c = json.loads((CONFIG/'base.json').read_text())
     c['exchange']['pair_whitelist'] = pairs
     c['bot_name'] = name
     c['freqai']['identifier'] = name + '-v1'
+    if name in ('LightGBM','XGBoost'):
+        c['freqai']['model_training_parameters']['n_jobs'] = 2
     if name in ('Trend','QLearning'):
         del c['freqai']
-    Path('/tmp/paper.json').write_text(json.dumps(c))
+    OUTPUT.write_text(json.dumps(c))
+
+if __name__ == '__main__':
+    import sys
+    generate(sys.argv[1])

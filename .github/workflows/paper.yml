@@ -1,0 +1,16 @@
+name: Paper smoke
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker compose config -q
+      - run: docker build -t paper-check .
+      - run: docker run --rm --network none -e LOKY_MAX_CPU_COUNT=2 -e OMP_NUM_THREADS=2 -v "$PWD:/check:ro" -w /check --entrypoint python paper-check smoke.py
+      - run: docker run --rm --network none -v "$PWD:/check:ro" -w /check python:3.12-slim python panel_smoke.py
