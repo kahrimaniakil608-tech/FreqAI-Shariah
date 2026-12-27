@@ -1,0 +1,6 @@
+reviews.json
+.env*
+__pycache__/
+user_data/
+*.sqlite*
+!.env.example

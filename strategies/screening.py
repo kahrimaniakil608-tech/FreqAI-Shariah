@@ -1,0 +1,38 @@
+import json, re
+from pathlib import Path
+from datetime import datetime, timezone
+
+def approved():
+    try:
+        rows = json.loads(Path('/config/reviews.json').read_text())
+        now = datetime.now(timezone.utc).date().isoformat()
+        seen, allowed = set(), set()
+        for r in rows:
+            p = r['pair']
+            if p in seen or not re.fullmatch('[A-Z0-9]{2,18}/EUR', p):
+                return set()
+            seen.add(p)
+            if (r['decision']=='approved' and r['scope']=='Binance Spot EUR'
+                and all(r[k] is True for k in ('lawful_activity','token_use_reviewed',
+                'no_interest','possession_confirmed','no_excessive_uncertainty','conflicts_resolved'))
+                and r['source'].startswith('https://') and r['reviewer'].strip() and r['reason'].strip()
+                and datetime.strptime(r['reviewed'],'%Y-%m-%d').date().isoformat() <= now
+                < datetime.strptime(r['expires'],'%Y-%m-%d').date().isoformat()):
+                allowed.add(p)
+        return allowed
+    except Exception:
+        return set()
+
+if __name__ == '__main__':
+    import sys
+    name = sys.argv[1]
+    pairs = sorted(approved())
+    if not pairs:
+        raise SystemExit('Nuk ka çifte të miratuara. Kontrollo reviews.json.')
+    c = json.loads(Path('/config/base.json').read_text())
+    c['exchange']['pair_whitelist'] = pairs
+    c['bot_name'] = name
+    c['freqai']['identifier'] = name + '-v1'
+    if name in ('Trend','QLearning'):
+        del c['freqai']
+    Path('/tmp/paper.json').write_text(json.dumps(c))

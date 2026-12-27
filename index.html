@@ -1,0 +1,28 @@
+<!doctype html><html lang="sq"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FreqAI • Simulim</title><style>
+body{background:#071820;color:#ecf5f5;font:16px system-ui;max-width:1100px;margin:6vh auto;padding:18px}
+small,em{color:#9abac4;font-style:normal}b{color:#58dfbb}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+article{background:#102833;border:1px solid #23444f;padding:18px;border-radius:15px}strong{display:block;font-size:24px;margin:14px 0}
+li{padding:12px 0;border-bottom:1px solid #23444f}ul{list-style:none;padding:0}h1{letter-spacing:-1px}
+</style><b>FREQAI / SIMULIM SPOT</b><h1>Pesë strategji · 5 000 € virtuale</h1>
+<p>Rezultati i realizuar për çdo llogari prej 1 000 €. Pozicionet e hapura nuk përfshihen në fitim.</p>
+<section></section><h2>Transaksionet e fundit</h2><small id="status"></small><ul></ul>
+<script>
+const el=(tag,value)=>{let e=document.createElement(tag);e.textContent=value;return e}
+async function refresh(){
+const status=document.querySelector('#status'),grid=document.querySelector('section'),list=document.querySelector('ul')
+try{
+let bots=await (await fetch('/api')).json(),rows=[]
+grid.replaceChildren();list.replaceChildren()
+for(let b of bots){
+let card=el('article',b.name)
+card.append(el('strong',b.available?b.profit.toFixed(2)+' €':'—'),el(b.active?'b':'em',b.active?'Aktiv':'Pa sinjal aktiviteti'),el('p',b.trades.filter(t=>t.is_open).length+' të hapura'))
+grid.append(card)
+for(let t of b.trades) rows.push([t.close_date||t.open_date,b.name,t])
+}
+for(let [date,n,t] of rows.sort((a,b)=>b[0].localeCompare(a[0])).slice(0,50))
+list.append(el('li',date.slice(0,19)+' UTC · '+n+' · '+t.pair+' · '+t.open_rate+(t.is_open?' · hapur':' → '+t.close_rate+' · '+Number(t.close_profit_abs).toFixed(2)+' €')))
+status.textContent=(rows.length?'':'Ende pa transaksione. ')+'Përditësuar '+new Date().toLocaleTimeString()
+}catch{status.textContent='Paneli nuk po merr të dhëna të reja.'}}
+refresh();setInterval(refresh,12000)
+</script></html>

@@ -1,0 +1,144 @@
+{
+  "services": {
+    "lightgbm": {
+      "build": ".",
+      "environment": {
+        "PYTHONPATH": "/policy:/freqtrade",
+        "OMP_NUM_THREADS": "2"
+      },
+      "volumes": [
+        "./strategies:/policy:ro",
+        "./models:/models:ro",
+        "./config:/config:ro",
+        "lightgbm:/freqtrade/user_data"
+      ],
+      "entrypoint": [
+        "/bin/sh",
+        "-ec"
+      ],
+      "command": [
+        "python /policy/screening.py LightGBM\nexec freqtrade trade --userdir /freqtrade/user_data --config /tmp/paper.json --strategy-path /policy --strategy ScreenedSpot --freqaimodel LightGBMRegressor --freqaimodel-path /models --db-url sqlite:////freqtrade/user_data/paper.sqlite"
+      ],
+      "restart": "on-failure:3"
+    },
+    "xgboost": {
+      "build": ".",
+      "environment": {
+        "PYTHONPATH": "/policy:/freqtrade",
+        "OMP_NUM_THREADS": "2"
+      },
+      "volumes": [
+        "./strategies:/policy:ro",
+        "./models:/models:ro",
+        "./config:/config:ro",
+        "xgboost:/freqtrade/user_data"
+      ],
+      "entrypoint": [
+        "/bin/sh",
+        "-ec"
+      ],
+      "command": [
+        "python /policy/screening.py XGBoost\nexec freqtrade trade --userdir /freqtrade/user_data --config /tmp/paper.json --strategy-path /policy --strategy ScreenedSpot --freqaimodel XGBoostRegressor --freqaimodel-path /models --db-url sqlite:////freqtrade/user_data/paper.sqlite"
+      ],
+      "restart": "on-failure:3"
+    },
+    "catboost": {
+      "build": ".",
+      "environment": {
+        "PYTHONPATH": "/policy:/freqtrade",
+        "OMP_NUM_THREADS": "2"
+      },
+      "volumes": [
+        "./strategies:/policy:ro",
+        "./models:/models:ro",
+        "./config:/config:ro",
+        "catboost:/freqtrade/user_data"
+      ],
+      "entrypoint": [
+        "/bin/sh",
+        "-ec"
+      ],
+      "command": [
+        "python /policy/screening.py CatBoost\nexec freqtrade trade --userdir /freqtrade/user_data --config /tmp/paper.json --strategy-path /policy --strategy ScreenedSpot --freqaimodel PaperCat --freqaimodel-path /models --db-url sqlite:////freqtrade/user_data/paper.sqlite"
+      ],
+      "restart": "on-failure:3"
+    },
+    "trend": {
+      "build": ".",
+      "environment": {
+        "PYTHONPATH": "/policy:/freqtrade",
+        "OMP_NUM_THREADS": "2"
+      },
+      "volumes": [
+        "./strategies:/policy:ro",
+        "./models:/models:ro",
+        "./config:/config:ro",
+        "trend:/freqtrade/user_data"
+      ],
+      "entrypoint": [
+        "/bin/sh",
+        "-ec"
+      ],
+      "command": [
+        "python /policy/screening.py Trend\nexec freqtrade trade --userdir /freqtrade/user_data --config /tmp/paper.json --strategy-path /policy --strategy Trend --db-url sqlite:////freqtrade/user_data/paper.sqlite"
+      ],
+      "restart": "on-failure:3"
+    },
+    "qlearning": {
+      "build": ".",
+      "environment": {
+        "PYTHONPATH": "/policy:/freqtrade",
+        "OMP_NUM_THREADS": "2"
+      },
+      "volumes": [
+        "./strategies:/policy:ro",
+        "./models:/models:ro",
+        "./config:/config:ro",
+        "qlearning:/freqtrade/user_data"
+      ],
+      "entrypoint": [
+        "/bin/sh",
+        "-ec"
+      ],
+      "command": [
+        "python /policy/screening.py QLearning\nexec freqtrade trade --userdir /freqtrade/user_data --config /tmp/paper.json --strategy-path /policy --strategy QLearning --db-url sqlite:////freqtrade/user_data/paper.sqlite"
+      ],
+      "restart": "on-failure:3"
+    },
+    "dashboard": {
+      "image": "python:3.12-slim",
+      "volumes": [
+        "lightgbm:/db/LightGBM:ro",
+        "xgboost:/db/XGBoost:ro",
+        "catboost:/db/CatBoost:ro",
+        "trend:/db/Trend:ro",
+        "qlearning:/db/QLearning:ro",
+        "./dashboard.py:/dashboard.py:ro",
+        "./index.html:/index.html:ro",
+        "alerts:/state",
+        "./config:/config:ro"
+      ],
+      "ports": [
+        "127.0.0.1:8787:8787"
+      ],
+      "environment": {
+        "TG_TOKEN": "${TG_TOKEN:-}",
+        "TG_CHAT": "${TG_CHAT:-}"
+      },
+      "command": [
+        "python",
+        "-u",
+        "/dashboard.py"
+      ],
+      "restart": "unless-stopped"
+    }
+  },
+  "volumes": {
+    "lightgbm": {},
+    "xgboost": {},
+    "catboost": {},
+    "trend": {},
+    "qlearning": {},
+    "alerts": {}
+  }
+}

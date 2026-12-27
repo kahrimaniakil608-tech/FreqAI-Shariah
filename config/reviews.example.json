@@ -1,0 +1,6 @@
+[{
+ "pair":"EXAMPLE/EUR", "decision":"pending", "scope":"Binance Spot EUR",
+ "reviewer":"", "source":"", "reason":"", "reviewed":"", "expires":"",
+ "lawful_activity":false, "token_use_reviewed":false, "no_interest":false,
+ "possession_confirmed":false, "no_excessive_uncertainty":false, "conflicts_resolved":false
+}]
