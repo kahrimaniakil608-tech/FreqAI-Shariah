@@ -242,7 +242,7 @@ class ScreenedSpot(IStrategy):
     def bot_start(self, **kwargs):
         c = self.config
         if not (c.get("dry_run") is True and c.get("trading_mode") == "spot"
-                and c["exchange"]["name"] == "binance" and c["stake_currency"] == "EUR"
+                and c["exchange"]["name"] == "binance" and c["stake_currency"] == __import__("os").getenv("SCREEN_QUOTE","EUR")
                 and not c.get("force_entry_enable")
                 and not any(c["exchange"].get(k) for k in ("key","secret","password","apiKey"))):
             raise ValueError("Binance Spot paper only, no keys")
@@ -255,6 +255,25 @@ class ScreenedSpot(IStrategy):
     def populate_exit_trend(self, dataframe, metadata):
         dataframe["exit_long"] = ((dataframe["do_predict"] == 1) & (dataframe["&-s_close"] < 0)).astype(int)
         return dataframe
+
+    def advise_exit(self, dataframe, metadata):
+        result = super().advise_exit(dataframe, metadata)
+        import os, json
+        from pathlib import Path
+        if os.getenv("PUBLISH_VOTES") == "1" and not result.empty:
+            row = result.iloc[-1]
+            pair = metadata["pair"]
+            if pair in self.config["exchange"]["pair_whitelist"]:
+                path = Path(self.config["user_data_dir"]) / (pair.replace("/", "-") + ".vote")
+                fresh = row.get("do_predict", 1) == 1
+                vote = dict(pair=pair, close=float(row["close"]),
+                            stamp=int(row["date"].timestamp()) + 180,
+                            buy=bool(fresh and row.get("enter_long",0)==1),
+                            sell=bool(fresh and row.get("exit_long",0)==1))
+                tmp = path.with_suffix(".tmp")
+                tmp.write_text(json.dumps(vote, allow_nan=False))
+                tmp.replace(path)
+        return result
 
     def confirm_trade_entry(self, pair, side, **kwargs):
         from screening import approved

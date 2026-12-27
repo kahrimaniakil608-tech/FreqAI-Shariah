@@ -4,7 +4,9 @@
       "build": ".",
       "environment": {
         "PYTHONPATH": "/policy:/freqtrade",
-        "LOKY_MAX_CPU_COUNT": "2", "OMP_NUM_THREADS": "2"
+        "LOKY_MAX_CPU_COUNT": "2",
+        "OMP_NUM_THREADS": "2",
+        "PUBLISH_VOTES": "1"
       },
       "volumes": [
         "./strategies:/policy:ro",
@@ -25,7 +27,9 @@
       "build": ".",
       "environment": {
         "PYTHONPATH": "/policy:/freqtrade",
-        "LOKY_MAX_CPU_COUNT": "2", "OMP_NUM_THREADS": "2"
+        "LOKY_MAX_CPU_COUNT": "2",
+        "OMP_NUM_THREADS": "2",
+        "PUBLISH_VOTES": "1"
       },
       "volumes": [
         "./strategies:/policy:ro",
@@ -46,7 +50,9 @@
       "build": ".",
       "environment": {
         "PYTHONPATH": "/policy:/freqtrade",
-        "LOKY_MAX_CPU_COUNT": "2", "OMP_NUM_THREADS": "2"
+        "LOKY_MAX_CPU_COUNT": "2",
+        "OMP_NUM_THREADS": "2",
+        "PUBLISH_VOTES": "1"
       },
       "volumes": [
         "./strategies:/policy:ro",
@@ -67,7 +73,9 @@
       "build": ".",
       "environment": {
         "PYTHONPATH": "/policy:/freqtrade",
-        "LOKY_MAX_CPU_COUNT": "2", "OMP_NUM_THREADS": "2"
+        "LOKY_MAX_CPU_COUNT": "2",
+        "OMP_NUM_THREADS": "2",
+        "PUBLISH_VOTES": "1"
       },
       "volumes": [
         "./strategies:/policy:ro",
@@ -88,7 +96,9 @@
       "build": ".",
       "environment": {
         "PYTHONPATH": "/policy:/freqtrade",
-        "LOKY_MAX_CPU_COUNT": "2", "OMP_NUM_THREADS": "2"
+        "LOKY_MAX_CPU_COUNT": "2",
+        "OMP_NUM_THREADS": "2",
+        "PUBLISH_VOTES": "1"
       },
       "volumes": [
         "./strategies:/policy:ro",
@@ -116,14 +126,17 @@
         "./dashboard.py:/dashboard.py:ro",
         "./index.html:/index.html:ro",
         "alerts:/state",
-        "./config:/config:ro"
+        "./config:/config:ro",
+        "./manual.py:/manual.py:ro",
+        "./strategies/screening.py:/screening.py:ro"
       ],
       "ports": [
         "127.0.0.1:8787:8787"
       ],
       "environment": {
         "TG_TOKEN": "${TG_TOKEN:-}",
-        "TG_CHAT": "${TG_CHAT:-}"
+        "TG_CHAT": "${TG_CHAT:-}",
+        "MANUAL_SIGNALS": "1"
       },
       "command": [
         "python",

@@ -74,5 +74,8 @@ class Panel(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 if token and chat:
+    if os.getenv("MANUAL_SIGNALS") == "1":
+        from manual import monitor
+        notify = lambda: monitor(token,chat)
     threading.Thread(target=notify,daemon=True).start()
 ThreadingHTTPServer(("0.0.0.0",8787),Panel).serve_forever()

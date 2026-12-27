@@ -1,17 +1,23 @@
-# FreqAI Shariah | Laborator simulimi
-Vetëm Binance Spot EUR, pa çelësa burse. Projekt eksperimental pa certifikim fetar. Modeli nuk jep fetva. Asnjë çift i miratuar paraprakisht. Nuk është provuar në Docker ose në treg real.
+# FreqAI Shariah · Sinjale private për tregtim manual
 
-## Nisja në Windows x64
-1. Instalo Docker Desktop me Linux containers. Shkarko Code → Download ZIP dhe shpaketoje. Hap PowerShell në dosjen me compose.yaml.
-2. Kopjo config/reviews.example.json si config/reviews.json. Mbaje privat. Vendos një objekt për çdo çift, pa dublime. Me specialist të financave islame dokumento aktivitetin dhe përdorimin e tokenit, interesin, pasigurinë e tepërt, pronësinë dhe tërheqjen, konfliktet mes burimeve dhe kushtet konkrete të Binance Spot EUR. Mos transfero miratimin nga një bursë tjetër. Plotëso burimin HTTPS, shqyrtuesin, arsyen dhe datat YYYY-MM-DD UTC. Vetëm pas konfirmimit vendos decision në approved dhe kriteret e konfirmuara në true. Filtri kontrollon fushat, jo autenticitetin e dëshmive. Pa listë të vlefshme botët ndalojnë.
-3. Opsionale për Telegram, krijo bot privat te @BotFather, shtyp Start dhe dërgoji një mesazh. Merr message.chat.id lokalisht me metodën getUpdates të Telegram Bot API për botin tënd të ri. Kopjo .env.example si .env dhe plotëso TG_TOKEN dhe TG_CHAT. Mos i publiko. Mos ripërdor një bot me webhook aktiv.
-4. Ekzekuto docker compose up -d --build dhe shiko docker compose logs -f. Hap http://127.0.0.1:8787 në PC. Paneli nuk ka login, mbaje lokal. Për ndalim përdor docker compose down pa -v që të ruash historikun. Pas ndryshimit të .env përdor docker compose up -d.
-5. Për revokim vendos decision në revoked gjatë punës. Kontrolli para hyrjes bllokon hyrjet e reja dhe custom_exit sinjalizon daljen nga pozicionet e hapura. Kontrollo urdhrat në pritje dhe prit mbylljen para rinisjes. Skedari i pavlefshëm mund të shkaktojë dalje për të gjitha pozicionet. Për shtime rinis botët.
+Asnjë urdhër real. Nuk ka lidhje me llogarinë Binance. Nuk ka miratime të paracaktuara ose certifikim fetar. Modelet nuk e dinë çmimin më të mirë të ardhshëm.
 
+1. Në dosjen e projektit krijo config/reviews.json nga shembulli. Për çdo çift aktiv në Binance Spot duhen prova të veçanta për të dy asetet dhe kushtet e këmbimit. Për një çift me USD përdor scope “Binance Spot USD”, sipas të njëjtit model për valutat e tjera. Gjatë përgatitjes kontrollo listimin dhe likuiditetin. Nuk ka miratim automatik të stablecoins. Përdor kapital dhe madhësi urdhri virtual të përshtatshme për njësinë e kuotimit nëse analizon edhe performancën.
+   Plotëso vetëm pas shqyrtimit nga specialisti i financave islame. Shëno reviewer, reason, source HTTPS, reviewed dhe expires në format YYYY-MM-DD UTC. Vetëm decision "approved" me të gjashtë kriteret true lejohet. Autenticiteti i burimeve nuk kontrollohet automatikisht.
+2. Krijo .env privatisht me TG_TOKEN dhe TG_CHAT. Sekretet GitHub nuk kopjohen në PC. Për sinjale mos përdor të njëjtin bot në shumë instalime.
+3. Me Python 3 dhe Docker Desktop në dosjen e projektit ekzekuto:
+```
+python prepare.py
+docker compose -f compose.manual.yaml up -d --build --remove-orphans
+```
+Riekzekuto të dy komandat dhe shto --force-recreate pas ndryshimeve të listës. Kontrollo log-et për çifte të pambështetura. Çdo valutë shton pesë procese. Paneli lokal pasqyron vetëm llogaritë virtuale EUR. Në konfigurimin bazë pa prepare.py përpunohen vetëm çiftet EUR.
+4. Sinjalet përdorin mbylljet 3-minutëshe, pavarësisht kufijve të portofolit virtual. Kërkohen 3 nga 5 vota duke përfshirë 2 modele FreqAI. Pas BUY ruhet çmimi referencë, jo një blerje personale. SELL vjen me konsensus daljeje ose mbyllje në/përtej +3% apo −1.5%. Këta janë pragje eksperimentale, jo kthime të parashikuara ose mbrojtje nga humbja. Pa të dhëna të freskëta nuk ka alarm. Ndalja e PC-së ndal monitorimin. Pas revokimit kontrollo vetë pozicionin. Vetëm një marrës, pa publikim në komunitet.
+
+## Simulimi në sfond
 ## Metoda
 Pesë llogari të ndara nga 1000 EUR virtuale, 200 EUR për pozicion, maksimumi tre për llogari. LightGBM, XGBoost dhe CatBoost përdorin FreqAI me 15 ditë trajnim, ritrajnim pas 12 orësh dhe prag hyrjeje 1% në parashikimin mesatar. QLearning është algoritëm tabelor i personalizuar në Freqtrade, me gjendje sipas momentumit, kosto 0.1% për ndryshim, i rillogaritur mbi dritaren e qirinjve. Trend krahason EMA20/80. Dy të fundit nuk përdorin FreqAI. Parametrat janë eksperimentalë. Mos përdor listën e sotme si miratim historik.
 
-Paneli tregon aktivitetin e ciklit, jo garanci për trajnim. Fitimi përfshin vetëm pozicione të mbyllura. Telegram dërgon BUY/SELL të simuluara nga databaza çdo rreth 12 sekonda pas ekzekutimit, jo rekomandime paraprake. Aktivizimi i vonuar mund të dërgojë edhe historikun. Dështimet riprovohen dhe mund të ketë dublime. Nuk ka afat automatik ndalimi.
+Paneli tregon aktivitetin e ciklit, jo garanci për trajnim. Fitimi përfshin vetëm pozicione të mbyllura. Nuk ka afat automatik ndalimi.
 
 ## Burimi
 GPL-3.0, shih LICENSE. Përshtatur nga [Freqtrade 2026.11](https://github.com/freqtrade/freqtrade/tree/5defb92b6064de80c19c197f7d7668015118f4ba), freqtrade/templates/FreqaiExampleStrategy.py dhe config_examples/config_freqai.example.json. U hoqën short dhe futures dhe u shtua kontrolli i miratimeve. Imazhi stable_freqai ndryshon me kohën. Kontrolloni përputhshmërinë para përditësimeve.
@@ -24,4 +30,4 @@ docker build -t paper-check .
 docker run --rm --network none -e LOKY_MAX_CPU_COUNT=2 -e OMP_NUM_THREADS=2 -v "${PWD}:/check:ro" -w /check --entrypoint python paper-check smoke.py
 docker run --rm --network none -v "${PWD}:/check:ro" -w /check python:3.12-slim python panel_smoke.py
 ```
-Prova përdor të dhëna sintetike dhe dosje të përkohshme. Kontrollon ngarkimin e strategjive, trajnimin dhe parashikimin bazë, refuzimet, revokimin, leximin SQLite dhe njoftimet e imituara. Nuk mat fitime ose lidhjen me bursën.
+Prova përdor të dhëna sintetike dhe dosje të përkohshme. Kontrollon ngarkimin e strategjive, trajnimin dhe parashikimin bazë, refuzimet, revokimin, leximin SQLite dhe njoftimet e vjetra të imituara. Nuk mat fitime ose lidhjen me bursën.

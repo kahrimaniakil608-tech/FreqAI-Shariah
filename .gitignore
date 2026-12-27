@@ -4,3 +4,5 @@ __pycache__/
 user_data/
 *.sqlite*
 !.env.example
+
+compose.manual.yaml
