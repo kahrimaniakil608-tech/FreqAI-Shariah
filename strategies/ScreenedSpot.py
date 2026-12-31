@@ -237,7 +237,7 @@ class ScreenedSpot(IStrategy):
 
     def bot_loop_start(self, current_time, **kwargs):
         from pathlib import Path
-        Path("/freqtrade/user_data/heartbeat").touch()
+        (Path(self.config["user_data_dir"]) / "heartbeat").touch()
 
     def bot_start(self, **kwargs):
         c = self.config

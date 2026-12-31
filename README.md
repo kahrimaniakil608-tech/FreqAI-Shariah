@@ -1,4 +1,8 @@
 # FreqAI Shariah · Sinjale private për tregtim manual
+
+## [Instalim direkt në Windows x64](WINDOWS.md)
+Nxirr ZIP-in dhe përdor ` .\install-windows.cmd ` në dosjen e projektit. Pa Docker ose Ubuntu. Lexo [udhëzimet dhe kufizimet për 8 GB](WINDOWS.md) para nisjes.
+
 ## Monedhat e mia
 Për Dell dhe kontrolluesin e Binance, hap [config/coins.txt](config/coins.txt).
 Shkruaj një simbol shtesë në çdo rresht, pa /USDT. Lista shtesë nis me ZIL, SAGA

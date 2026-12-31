@@ -5,16 +5,19 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.request import urlopen
 from urllib.parse import urlencode
 
+NATIVE = os.environ.get("SHARIAH_WINDOWS") == "1"
+ROOT = Path(__file__).resolve().parent
+DB = ROOT / 'state' if NATIVE else Path('/db')
 token, chat = os.getenv("TG_TOKEN"), os.getenv("TG_CHAT")
 names = ["LightGBM","XGBoost","CatBoost","QLearning","Trend"]
 
 def snapshot(name, compact=False):
-    folder = Path("/db") / name
+    folder = DB / (name+'-USDT' if NATIVE else name)
     pulse = folder / "heartbeat"
     active = pulse.exists() and time.time()-pulse.stat().st_mtime < 120
     result = dict(name=name, active=active, trades=[], profit=0, available=False)
     try:
-        with closing(sqlite3.connect(f"file:{folder}/paper.sqlite?mode=ro", uri=True)) as db:
+        with closing(sqlite3.connect((folder/"paper.sqlite").resolve().as_uri()+"?mode=ro", uri=True)) as db:
             db.row_factory = sqlite3.Row
             rows = db.execute("""SELECT id,pair,open_rate,close_rate,open_date,close_date,
                 close_profit_abs,is_open,exit_reason FROM trades WHERE amount > 0
@@ -79,7 +82,8 @@ class Panel(BaseHTTPRequestHandler):
             data = json.dumps([snapshot(n, compact="DELL_PAIRS" in os.environ) for n in names]).encode()
             mime = "application/json"
         elif self.path == "/":
-            data = Path("/index.html").read_bytes()
+            data = ((ROOT / "index.html").read_text(encoding="utf-8").replace("€","USDT").encode()
+                    if NATIVE else Path("/index.html").read_bytes())
             mime = "text/html; charset=utf-8"
         else:
             return self.send_error(404)
@@ -92,6 +96,7 @@ class Panel(BaseHTTPRequestHandler):
 if token and chat:
     if os.getenv("MANUAL_SIGNALS") == "1":
         from manual import monitor
-        notify = lambda: monitor(token,chat)
+        notify = (lambda: monitor(token, chat, DB, str(DB / "manual.sqlite"))) if NATIVE else (lambda: monitor(token,chat))
     threading.Thread(target=notify,daemon=True).start()
-ThreadingHTTPServer(("0.0.0.0",8787),Panel).serve_forever()
+server = ThreadingHTTPServer(("127.0.0.1" if NATIVE else "0.0.0.0",8787),Panel)
+server.serve_forever()

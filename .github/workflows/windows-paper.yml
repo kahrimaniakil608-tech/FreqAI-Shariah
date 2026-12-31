@@ -1,0 +1,29 @@
+name: Windows native paper check
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'install-windows.cmd'
+      - 'windows/**'
+      - '.github/workflows/windows-paper.yml'
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install with isolated user data
+        shell: cmd
+        run: |
+          set "LOCALAPPDATA=%RUNNER_TEMP%\Native test"
+          mkdir "%LOCALAPPDATA%"
+          call install-windows.cmd
+          if errorlevel 1 exit /b 1
+          if not exist "%LOCALAPPDATA%\FreqAI-Shariah\Start.cmd" exit /b 1
+          call install-windows.cmd
+          if not errorlevel 1 exit /b 1
+          "%LOCALAPPDATA%\FreqAI-Shariah\env\Scripts\python.exe" -X utf8 -m unittest windows.test_native
