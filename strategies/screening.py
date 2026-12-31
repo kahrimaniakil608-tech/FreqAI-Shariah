@@ -50,6 +50,18 @@ def generate(name):
         c['freqai']['model_training_parameters']['n_jobs'] = 2
     if name in ('Trend','QLearning'):
         del c['freqai']
+    if 'DELL_PAIRS' in os.environ:
+        selected = sorted(set(os.environ['DELL_PAIRS'].split(',')) & set(pairs))
+        if not selected or quote != 'USDT' or c['dry_run'] is not True or c['trading_mode'] != 'spot':
+            raise SystemExit('No valid Dell Spot simulation pairs')
+        c['exchange']['pair_whitelist'] = selected
+        if 'freqai' in c:
+            ai = c['freqai']
+            ai.update(identifier=name+'-dell8-v1', train_period_days=7,
+                      data_kitchen_thread_count=1, purge_old_models=1)
+            ai['feature_parameters'].update(include_shifted_candles=1)
+            if name in ('LightGBM','XGBoost'):
+                ai['model_training_parameters']['n_jobs'] = 1
     OUTPUT.write_text(json.dumps(c))
 
 if __name__ == '__main__':

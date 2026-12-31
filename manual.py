@@ -1,5 +1,5 @@
 """Read-only candle signals. No exchange credentials or orders."""
-import json, time, sqlite3
+import os, json, time, sqlite3
 from pathlib import Path
 from datetime import datetime, timezone
 from urllib.parse import urlencode
@@ -47,6 +47,8 @@ def monitor(token, chat, root=Path("/db"), state="/state/manual.sqlite"):
     db.execute("CREATE TABLE IF NOT EXISTS signals(pair TEXT PRIMARY KEY,entry REAL,stamp INTEGER)")
     while True:
         allowed = approved()
+        if "DELL_PAIRS" in os.environ:
+            allowed &= set(os.environ["DELL_PAIRS"].split(","))
         for pair, in db.execute("SELECT pair FROM signals WHERE entry IS NOT NULL").fetchall():
             if pair not in allowed:
                 try:

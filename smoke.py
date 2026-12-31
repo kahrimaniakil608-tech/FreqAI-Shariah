@@ -104,3 +104,25 @@ manual.time.time=lambda:381
 tick({k:dict(a,stamp=360,close=104) for k,a in v.items()})
 assert len(messages)==2 and 'SELL' in messages[1]
 print('PASS manual Telegram routing, duplicate suppression and target')
+
+# Resolve the low-memory profile against the actual Freqtrade image, offline.
+sys.path.insert(0,str(root/'models'))
+os.environ.update(SCREEN_QUOTE='USDT', DELL_PAIRS='BTC/USDT')
+fixture=json.loads((root/'config/reviews.example.json').read_text())[0]
+fixture.update(pair='BTC/USDT',scope='Binance Spot USDT',reviewer='fixture',reason='test',
+               source='https://example.invalid',decision='approved',reviewed='2020-01-01',expires='2099-01-01')
+for key in fixture:
+ if fixture[key] is False: fixture[key]=True
+(d/'reviews.json').write_text(json.dumps([fixture]))
+screening.CONFIG=d
+screening.OUTPUT=d/'paper.json'
+for name,model in [('LightGBM','DellLight'),('XGBoost','DellXGB'),('CatBoost','DellCat')]:
+ screening.generate(name)
+ args=dict(config=[str(d/'paper.json')],strategy='ScreenedSpot',strategy_path=str(root/'strategies'),
+           user_data_dir=str(d),freqaimodel_path=str(root/'dell'),freqaimodel=model,command='trade')
+ c=Configuration(args,RunMode.DRY_RUN).get_config()
+ s=StrategyResolver.load_strategy(c)
+ validate_config_consistency(c)
+ s.bot_start()
+ assert FreqaiModelResolver.load_freqaimodel(c).__class__.__name__==model
+print('PASS Dell model resolution')

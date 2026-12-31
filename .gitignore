@@ -6,3 +6,5 @@ user_data/
 !.env.example
 
 compose.manual.yaml
+compose.dell.yaml
+index.dell.html

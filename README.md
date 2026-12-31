@@ -1,4 +1,37 @@
 # FreqAI Shariah · Sinjale private për tregtim manual
+## Dell OptiPlex 3050 Micro · i3-7100T · 8 GB
+Profil opsional për Ubuntu Server 64-bit me Docker Engine, Compose v2 dhe Python 3.10+.
+Përdor dosjen e projektit. Mos nis profilet e tjera paralelisht. Ky profil ka volume të
+veçanta dhe nuk importon pozicione apo sinjale të mëparshme. Mbyll profilin e vjetër
+përpara ndërrimit dhe ndiq manualisht çdo pozicion ekzistues.
+
+1. Plotëso lokalisht `config/reviews.json` sipas udhëzimeve më poshtë. Pa miratime të
+   vlefshme nisja bllokohet. Mos kopjo miratime të pa verifikuara.
+2. Për Telegram vendos TG_TOKEN dhe TG_CHAT në .env privat. Pa to nuk ka mesazhe.
+   Mos jep çelësa të bursës. Vetëm simulim Spot, 5 × 1000 USDT virtuale.
+3. Nga rrënja e projektit ekzekuto `sh dell-start.sh`. Komanda kontrollon Binance,
+   gjeneron konfigurimin, kontrollon importet dhe nis kontejnerët. Paneli lokal
+   hapet në http://127.0.0.1:8787 . Për rinisje pas ndezjes duhet Docker aktiv në boot.
+   Çaktivizo sleep dhe siguro internet të qëndrueshëm.
+4. Kontrollo `docker compose -f compose.dell.yaml ps`, `docker stats --no-stream`
+   dhe `docker compose -f compose.dell.yaml logs --tail 60`. Për ndalim përdor
+   `docker compose -f compose.dell.yaml down` pa -v. Rinis skriptin pas ndryshimeve
+   të miratimeve ose tregjeve. Gabimi gjatë verifikimit nuk ndal automatikisht
+   një instalim të mëparshëm. Filtri i votave rikontrollon miratimet gjatë punës.
+
+28 simbole = 27 baza dhe USDT si kuotë. Vetëm çiftet aktive të miratuara me USDT
+marrin pesë strategjitë. EUR dhe USDC si kuota nuk përfshihen. Lista aktive shfaqet
+në nisje. Paneli dhe çdo strategji rifillojnë pas daljes së procesit. Kontrolli i
+heartbeat shënon kontejnerët e ngecur si unhealthy, pa i rinisur automatikisht.
+Kontrollo edhe datat e votave dhe sinjalet, pasi heartbeat nuk provon freskinë e tyre.
+
+Kufijtë e RAM-it janë 3 × 1450 + 2 × 900 + 192 = 6342 MiB, pa sistemin dhe Docker.
+Këto janë kufij, jo matje. Tejkalimi mund të shkaktojë rinisje dhe humbje sinjalesh.
+Tri modelet përdorin një kyç të përbashkët Linux gjatë train(), një fije për model,
+7 ditë histori dhe një zhvendosje veçorish. Rezultatet mund të ndryshojnë nga profili
+standard. Ruhet ritrajnimi çdo 12 orë dhe intervali 3 minuta. Vonesat e trajnimit
+mund të tejkalojnë intervalin. Për testet lokale pa Docker përdor `python3 test_dell.py`.
+
 ## Kontrollues lokal për 28 asete
 Në kompjuterin tënd me Python 3.10+, nga dosja e projektit përdor `py check28.py --watch` (Windows). Pa llogari, shfaq çiftet Spot EUR/USDC/USDT, edhe kur aseti është valuta kuotuese. UNKNOWN = tërheqja nuk u verifikua.
 Vetëm për pronarin e një llogarie të pranueshme, në pajisjen e tij private, `py check28.py --private --watch` kërkon çelës HMAC vetëm me Enable Reading në terminal. Mos vendos çelësa në kompjuter të huaj, Docker, chat, GitHub ose .env. Nuk ruan kredenciale në skedar. Kërkesa e llogarisë mund të kthejë bilance në memorien e procesit. Raporti mban vetëm lejet e llogarisë, çiftet dhe rrjetet me tarifë/minimum në ~/.freqai-local/. Mbroje si raport privat.
