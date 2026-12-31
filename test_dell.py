@@ -8,16 +8,32 @@ from strategies import screening
 class DellTest(unittest.TestCase):
     def test_universe(self):
         all_pairs = dell.candidates()
-        self.assertEqual(len(all_pairs),27)
+        self.assertTrue({'ZIL/USDT','GALA/USDT','SAGA/USDT'} <= all_pairs)
         symbols = [dict(baseAsset=p.split('/')[0],quoteAsset='USDT',status='TRADING',
                         isSpotTradingAllowed=True) for p in all_pairs]
         self.assertEqual(dell.select(all_pairs,symbols),sorted(all_pairs))
         self.assertFalse(dell.select(set(),symbols))
         symbols[0]['status']='BREAK'
         symbols[1]['isSpotTradingAllowed']=False
-        self.assertEqual(len(dell.select(all_pairs,symbols)),25)
+        self.assertEqual(len(dell.select(all_pairs,symbols)),len(all_pairs)-2)
         with self.assertRaises(ValueError):
             dell.compose([])
+
+    def test_local_list(self):
+        import coins
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            for f in ['coins.txt','spot-review.json','candidates.json']:
+                (folder/f).write_bytes((Path('config')/f).read_bytes())
+            with patch.object(dell,'POOL',folder):
+                old = dell.candidates()
+                self.assertEqual(coins.add(['zil','btc','zztest','ZZTEST'],folder),['ZZTEST'])
+                self.assertEqual(dell.candidates(),old | {'ZZTEST/USDT'})
+                with self.assertRaises(ValueError):
+                    coins.add(['OK','GALA/USDT'],folder)
+                self.assertNotIn('OK/USDT',dell.candidates())
+                self.assertFalse(dell.select(set(),[dict(baseAsset='ZZTEST',quoteAsset='USDT',
+                                      status='TRADING',isSpotTradingAllowed=True)]))
 
     def test_compose(self):
         pairs = sorted(dell.candidates())

@@ -9,13 +9,8 @@ OUT = Path('compose.dell.yaml')
 
 
 def candidates():
-    assets = {r['asset'] for r in json.loads((POOL/'spot-review.json').read_text())['assets']
-              if r['market'] in ('spot candidate', 'quote')}
-    pairs = {r['pair'] for r in json.loads((POOL/'candidates.json').read_text())
-             if r['pair'].endswith('/USDT')}
-    if len(assets) != 28 or pairs != {a+'/USDT' for a in assets - {'USDT'}}:
-        raise ValueError('Check 28-asset universe before starting')
-    return pairs
+    from coins import universe
+    return {a+'/USDT' for a in universe(POOL) - {'USDT'}}
 
 
 def select(approved, symbols):
@@ -33,6 +28,8 @@ def compose(pairs):
     for key, svc in spec['services'].items():
         svc.update(restart='unless-stopped', init=True,
                    logging={'driver':'json-file','options':{'max-size':'5m','max-file':'2'}})
+        # Limit glibc fragmentation after repeated training and model reloads.
+        svc['environment'].update(MALLOC_ARENA_MAX='2', MALLOC_TRIM_THRESHOLD_='262144')
         if key == 'dashboard':
             svc['mem_limit'] = '192m'
             svc['volumes'] = ['./index.dell.html:/index.html:ro' if v.startswith('./index.html:')
@@ -66,12 +63,19 @@ def main():
     OUT.unlink(missing_ok=True)
     with urlopen('https://api.binance.com/api/v3/exchangeInfo',timeout=30) as response:
         pairs = select(screening.approved('USDT'), json.load(response)['symbols'])
-    print('Aktive dhe të miratuara:', len(pairs), 'nga 27 çifte', *pairs)
+    print('Aktive dhe të miratuara:', len(pairs), 'nga', len(candidates()), 'çifte', *pairs)
     print('Të përjashtuara:', *sorted(candidates()-set(pairs)))
     if not pairs:
         raise SystemExit('Pa miratime aktive. Kontrollo config/reviews.json.')
     spec = compose(pairs)
-    Path('index.dell.html').write_text(Path('index.html').read_text().replace('€','USDT'))
+    html = Path('index.html').read_text().replace('€','USDT')
+    from html import escape
+    info = ('<details><summary>Monedhat në nisjen e fundit</summary>'
+            '<p>Çiftet e zgjedhura në nisje · '+escape(', '.join(pairs))+'</p>'
+            '<p>Jashtë monitorimit në nisje · '+escape(', '.join(sorted(candidates()-set(pairs))))+'</p>'
+            '<p>Për të shtuar simbol përdor <code>python3 coins.py add SIMBOLI</code> '
+            'në kompjuter. Kërkohen verifikim dhe rinisje për sinjale.</p></details>')
+    Path('index.dell.html').write_text(html.replace('</h1>', '</h1>'+info, 1))
     OUT.write_text(json.dumps(spec,indent=2))
 
 

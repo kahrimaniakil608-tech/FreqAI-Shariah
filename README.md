@@ -1,4 +1,21 @@
 # FreqAI Shariah · Sinjale private për tregtim manual
+## Monedhat e mia
+Për Dell dhe kontrolluesin e Binance, hap [config/coins.txt](config/coins.txt).
+Shkruaj një simbol shtesë në çdo rresht, pa /USDT. Lista shtesë nis me ZIL, SAGA
+dhe GALA. Të tria janë në pritje, pa miratim. Për të hequr një shtesë fshi rreshtin.
+Simbolet bazë ruhen veçmas te spot-review.json dhe candidates.json.
+
+Nga dosja e projektit përdor `python3 coins.py list` për listën ose
+`python3 coins.py add SIMBOLI` për shtesa. Në Windows përdor `py` në vend të
+`python3`. Zëvendëso SIMBOLI me kodin e monedhës. Simbolet e dyfishta numërohen
+një herë. Rinis kontrolluesin pas ndryshimit. Për Dell përdor `sh dell-start.sh`
+pas shqyrtimit. Lista në panel tregon vetëm gjendjen në nisjen e fundit.
+
+Lista shtesë nuk është leje tregtimi. Duhet treg aktiv Spot, evidencë pozitive
+e verifikuar për të dy asetet në config/evidence.json dhe miratim i vlefshëm i
+çiftit në config/reviews.json. Në mungesë të tyre nuk dërgohen sinjale.
+Mos hiq një çift me pozicion të hapur pa kontrolluar më parë pozicionin.
+
 ## Dell OptiPlex 3050 Micro · i3-7100T · 8 GB
 Profil opsional për Ubuntu Server 64-bit me Docker Engine, Compose v2 dhe Python 3.10+.
 Përdor dosjen e projektit. Mos nis profilet e tjera paralelisht. Ky profil ka volume të
@@ -19,11 +36,15 @@ përpara ndërrimit dhe ndiq manualisht çdo pozicion ekzistues.
    të miratimeve ose tregjeve. Gabimi gjatë verifikimit nuk ndal automatikisht
    një instalim të mëparshëm. Filtri i votave rikontrollon miratimet gjatë punës.
 
-28 simbole = 27 baza dhe USDT si kuotë. Vetëm çiftet aktive të miratuara me USDT
+Lista fillestare për Dell ka 30 baza dhe USDT si kuotë. Vetëm çiftet aktive të miratuara me USDT
 marrin pesë strategjitë. EUR dhe USDC si kuota nuk përfshihen. Lista aktive shfaqet
 në nisje. Paneli dhe çdo strategji rifillojnë pas daljes së procesit. Kontrolli i
 heartbeat shënon kontejnerët e ngecur si unhealthy, pa i rinisur automatikisht.
 Kontrollo edhe datat e votave dhe sinjalet, pasi heartbeat nuk provon freskinë e tyre.
+
+Paneli Dell kthen 50 mbylljet e fundit për strategji dhe pozicionet e hapura.
+Historiku mbetet në SQLite. Totali përfshin të gjitha mbylljet. Profili kufizon
+arenat e alokimit të glibc për të zvogëluar fragmentimin.
 
 Kufijtë e RAM-it janë 3 × 1450 + 2 × 900 + 192 = 6342 MiB, pa sistemin dhe Docker.
 Këto janë kufij, jo matje. Tejkalimi mund të shkaktojë rinisje dhe humbje sinjalesh.
@@ -32,7 +53,7 @@ Tri modelet përdorin një kyç të përbashkët Linux gjatë train(), një fije
 standard. Ruhet ritrajnimi çdo 12 orë dhe intervali 3 minuta. Vonesat e trajnimit
 mund të tejkalojnë intervalin. Për testet lokale pa Docker përdor `python3 test_dell.py`.
 
-## Kontrollues lokal për 28 asete
+## Kontrollues lokal për listën aktuale
 Në kompjuterin tënd me Python 3.10+, nga dosja e projektit përdor `py check28.py --watch` (Windows). Pa llogari, shfaq çiftet Spot EUR/USDC/USDT, edhe kur aseti është valuta kuotuese. UNKNOWN = tërheqja nuk u verifikua.
 Vetëm për pronarin e një llogarie të pranueshme, në pajisjen e tij private, `py check28.py --private --watch` kërkon çelës HMAC vetëm me Enable Reading në terminal. Mos vendos çelësa në kompjuter të huaj, Docker, chat, GitHub ose .env. Nuk ruan kredenciale në skedar. Kërkesa e llogarisë mund të kthejë bilance në memorien e procesit. Raporti mban vetëm lejet e llogarisë, çiftet dhe rrjetet me tarifë/minimum në ~/.freqai-local/. Mbroje si raport privat.
 Përsëritje çdo 15 minuta, Ctrl+C ndalon. Pa --watch kryhet vetëm një herë. Në gabim procesi ndalet, kontrollo kohën UTC. ENABLED = llogaria dhe të paktën një rrjet lejojnë tërheqje sipas API në atë çast. BLOCKED = kushti nuk plotësohet. Nuk bëhet transaksion, verifikim adrese, prove e bilancit të mjaftueshëm, posedimit ose vlerësim fetar. Raporti është i pavarur nga sinjalet dhe nuk shkruan miratime.

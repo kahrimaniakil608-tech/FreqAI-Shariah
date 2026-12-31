@@ -25,3 +25,14 @@ for _ in range(2):
  except StopIteration:pass
 assert len(sent)==2 and b'BUY' in sent[0] and b'SELL' in sent[1]
 print('PASS snapshot and mocked Telegram dedup')
+
+for i in range(2,102):
+ db.execute("insert into trades values(?, 'BTC/USDT',100,105,'2025',?,5,0,'exit',1)",(i,str(2000+i)))
+ db.execute("insert into orders values(?,'buy',1)",(i,))
+db.execute("insert into trades values(102,'BTC/USDT',100,null,'2025',null,null,1,null,1)")
+db.execute("insert into orders values(102,'buy',1)")
+db.commit()
+small=snapshot('Trend',compact=True)
+assert small['profit']==505 and len(small['trades'])==51
+assert {t['id'] for t in small['trades']} == set(range(52,103))
+print('PASS bounded dashboard history and lifetime profit')

@@ -1,0 +1,5 @@
+# Monedha shtesë për shqyrtim. Vetëm simboli, një për rresht.
+# Shtimi këtu nuk jep miratim për sinjale.
+ZIL
+SAGA
+GALA

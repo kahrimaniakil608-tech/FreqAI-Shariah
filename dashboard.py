@@ -8,7 +8,7 @@ from urllib.parse import urlencode
 token, chat = os.getenv("TG_TOKEN"), os.getenv("TG_CHAT")
 names = ["LightGBM","XGBoost","CatBoost","QLearning","Trend"]
 
-def snapshot(name):
+def snapshot(name, compact=False):
     folder = Path("/db") / name
     pulse = folder / "heartbeat"
     active = pulse.exists() and time.time()-pulse.stat().st_mtime < 120
@@ -20,8 +20,24 @@ def snapshot(name):
                 close_profit_abs,is_open,exit_reason FROM trades WHERE amount > 0
                 AND (SELECT count(*) FROM orders WHERE ft_trade_id=trades.id
                 AND ft_order_side='buy' AND filled>0)>0 ORDER BY id DESC""")
-            result["trades"] = list(map(dict,rows))
-            result["profit"] = sum(t["close_profit_abs"] or 0 for t in result["trades"] if not t["is_open"])
+            if compact:
+                # Keep the latest closed trades for the UI, but sum all history.
+                import heapq
+                recent = []
+                for row in rows:
+                    if row["is_open"]:
+                        result["trades"].append(dict(row))
+                    else:
+                        result["profit"] += row["close_profit_abs"] or 0
+                        key = (row["close_date"] or row["open_date"] or "", row["id"])
+                        if len(recent) < 50:
+                            heapq.heappush(recent, (key,dict(row)))
+                        elif key > recent[0][0]:
+                            heapq.heapreplace(recent, (key,dict(row)))
+                result["trades"].extend(t for _, t in recent)
+            else:
+                result["trades"] = list(map(dict,rows))
+                result["profit"] = sum(t["close_profit_abs"] or 0 for t in result["trades"] if not t["is_open"])
             result["available"] = True
     except sqlite3.Error:
         pass
@@ -60,7 +76,7 @@ def notify():
 class Panel(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/api":
-            data = json.dumps([snapshot(n) for n in names]).encode()
+            data = json.dumps([snapshot(n, compact="DELL_PAIRS" in os.environ) for n in names]).encode()
             mime = "application/json"
         elif self.path == "/":
             data = Path("/index.html").read_bytes()

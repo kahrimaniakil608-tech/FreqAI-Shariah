@@ -7,10 +7,8 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode
 
 ROOT = Path(__file__).resolve().parent
-ASSETS = sorted(a['asset'] for a in json.loads((ROOT/'config/spot-review.json').read_text())['assets']
-                if a['market'] in ('spot candidate','quote'))
-if len(set(ASSETS)) != 28:
-    sys.exit("Lista nuk përmban 28 simbole unike.")
+from coins import universe
+ASSETS = sorted(universe(ROOT/"config"))
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args):
